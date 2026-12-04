@@ -22,13 +22,13 @@ Tehdidin ne zaman ve nasıl gerçekleşeceği bir **araştırma konusu**; kullan
 
 Tartışmanın Aralık 2026 başında yeniden gündemin merkezine oturmasının somut bir tetikleyicisi var. [ABD Ulusal Güvenlik Ajansı (NSA), 2 Aralık 2026’da yayımladığı açıklamada](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) ulusal güvenlik sistemleri ve kritik altyapılar için kuantum sonrası (post-kuantum) şifrelemeye geçişin **derhal hızlandırılması** çağrısı yaptı.
 
-Bu duyuruyu önceki rutin uyarılardan ayıran ayrıntı, öncü yapay zekâ şirketlerinin mevcut bazı kriptografik sistemlerin güvenliğini etkileyen yeni matematiksel keşifleri ABD hükümetine bildirdiğinin açıklanmasıydı. Duyuru, günümüzde kullanılan şifrelemenin bugün kırıldığını söylemiyor; ancak yapay zekâ destekli matematiksel ilerlemelerin ve kuantum bilgisayar endişelerinin birleşmesi, kurumların 2030’lu yıllara yaydığı geçiş takvimini öne çekti.
+Bu duyuruyu önceki rutin uyarılardan ayıran ayrıntı, öncü yapay zekâ şirketlerinin mevcut bazı kriptografik sistemlerin güvenliğini etkileyen yeni keşifleri ABD hükümetine bildirdiğinin açıklanmasıydı. Duyuru, günümüzde kullanılan şifrelemenin bugün kırıldığını söylemiyor; ancak bu keşifler ile kuantum bilgisayar endişelerinin birleşmesi, kurumların 2030’lu yıllara yaydığı geçiş takvimini öne çekti.
 
 Bu gelişme Bitcoin topluluğunda iki tepkiyi aynı anda doğurdu: Bir yandan geliştiriciler uzun süredir üzerinde çalışılan post-kuantum önerilerini hızlandırma kararı aldı; diğer yandan “panikle yanlış protokol kararları almayalım” uyarısı güçlendi.
 
 ## Tehdit: Açık anahtar görünür olduğunda
 
-Bitcoin’de harcama yetkisi, **özel anahtar** ile üretilen dijital imzaya dayanır. Özel anahtarı kasanızın gizli şifresi, **açık anahtarı** ise bu şifreyle üretilen imzanın gerçek olduğunu doğrulayan kilidin kendisi gibi düşünebilirsiniz. Modern cüzdanların çoğunda kullandığınız **Bitcoin adresi**, açık anahtarın doğrudan kendisi değil, onun tek yönlü bir özetinden (hash) türetilir.
+Bitcoin’de harcama yetkisi, **özel anahtar** ile üretilen dijital imzaya dayanır. Özel anahtarı kasanızın gizli şifresi, **açık anahtarı** ise bu şifreyle üretilen imzanın gerçek olduğunu doğrulayan kilidin kendisi gibi düşünebilirsiniz. `1...` (P2PKH) ve `bc1q...` (P2WPKH) gibi yaygın adres türlerinde **Bitcoin adresi**, açık anahtarın doğrudan kendisi değil, onun tek yönlü bir özetinden (hash) türetilir. Taproot (`bc1p...`) çıktılarında ise çıktı açık anahtarı zincirde doğrudan görünür.
 
 Bugün kullanılan ECDSA ve Schnorr imzaları, açık anahtardan özel anahtarı bulmanın klasik bilgisayarlarla pratik olarak imkânsız olduğu varsayımına dayanır. Yeterince güçlü ve hata düzeltmeli bir kuantum bilgisayar, **Shor algoritması** ile bu varsayımı bozabilir. Böyle bir makinenin ne zaman yapılabileceği tartışmalı; bugün Bitcoin’in kullandığı secp256k1 eliptik eğrisini kırabilen bir kuantum bilgisayarın varlığı gösterilmiş değil.
 
@@ -51,13 +51,13 @@ Bu ayrım, “Satoshi’nin eski coinleri” ile “açık anahtarı henüz aç�
 
 NSA’nın 2 Aralık duyurusunun ertesi günü, Bitcoin Core ve protokol geliştirme ekosisteminden dokuz kıdemli isim — **Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille ve Tim Ruffing** — [ortak bir açıklama yayımladı](https://x.com/darosior/status/2128599016791261399).
 
-Açıklama, sıradan kullanıcılar için üç önemli netlik getiriyor:
+Açıklama, sıradan kullanıcılar için üç önemli noktayı netleştiriyor:
 
 1. **Somut takvim:** Geliştiriciler, Bitcoin’de post-kuantum imzaları en üst öncelik hâline getirdiklerini ve **Ocak 2027 sonuna kadar** yalnızca eliptik eğri kriptografisine dayanmadan güvenli işlem yapmayı sağlayacak taslak öneriler yayımlamayı hedeflediklerini duyurdu. Bu paket; bir post-kuantum imza şemasını, bunun Bitcoin betik (Script) sistemine entegrasyonunu ve en az bir yeni çıktı türünü kapsayacak.
-2. **Sakinlik ve şeffaflık:** İmzacılar, herhangi bir somut saldırıdan haberdar olmadıklarını ve kamuya açık olmayan bir bilgiye sahip olmadıklarını açıkça belirtti. Yani acil bir kırılma yaşanmış değil; 2 Aralık gelişmeleri, zaten sürmekte olan mühendislik çalışmasının önceliğini yükseltti.
+2. **Sakinlik ve şeffaflık:** İmzacılar, kamuya açık olmayan bir bilgiye sahip olmadıklarını özellikle belirtti. Açıklamaya göre imzacılar somut bir saldırıdan haberdar değil; harekete geçme gerekçeleri gizli bir saldırı bilgisi değil, 2 Aralık gelişmeleriyle çalışmanın artan önceliği.
 3. **Kullanıcı odaklı yönetişim:** Metin, herhangi bir kurum ya da proje adına değil, tamamen bireysel olarak imzalandı. Önerilecek değişikliklerin herkese açık biçimde inceleneceği ve benimsenmesinin diğer tüm Bitcoin güncellemeleri gibi **kullanıcıların tercihine bağlı olacağı** özellikle vurgulandı.
 
-Bu ortak açıklamanın üzerinde yükseldiği iki mevcut Bitcoin İyileştirme Önerisi (**BIP**) taslağı ise tartışmanın teknik çerçevesini oluşturuyor:
+Açıklamada isimleri anılmasa da tartışmanın teknik çerçevesini anlamak için iki mevcut Bitcoin İyileştirme Önerisi (**BIP**) taslağı özellikle önemli:
 
 [BIP-360](https://bips.dev/360/), bugünkü metniyle **Pay-to-Merkle-Root (P2MR)** adlı yeni bir çıktı türü öneriyor. Taproot’un gelişmiş betik (harcama koşulu) yeteneklerini büyük ölçüde korurken, açık anahtarı baştan görünür kılan anahtar yolu (key-path) harcamasını kaldırıyor. P2MR tek başına post-kuantum imza eklemez; ancak açık anahtarı zincirde gizlediği için uzun süreli saldırılara karşı koruma sağlayabilir. Kısa süreli işlem bekleme havuzu (**mempool**) saldırılarına karşı kapsamlı koruma içinse ileride P2MR ile birlikte post-kuantum imzaların etkinleştirilmesi gerekiyor.
 
@@ -68,7 +68,7 @@ Bu ortak açıklamanın üzerinde yükseldiği iki mevcut Bitcoin İyileştirme 
 
 Bunların ikisi de yalnızca **taslak teklif**, yürürlükteki Bitcoin kuralları değil. BIP-361’in ilk tartışılan biçimi eski harcamaları doğrudan geçersiz kılmaya daha yakındı; güncel metin ise gerçek sahiplerin coinlerini kurtarabilmesi için ek ispat yollarını merkeze alıyor, fakat bu kurtarma protokolünün ayrıntılarını henüz kesinleştirmiyor.
 
-Örneğin modern cüzdanların çoğu, 12 veya 24 kelimelik tek bir kurtarma ifadesinden (seed/tohum) türetilir. Bir kuantum saldırganı zincirdeki açık anahtardan tek bir adresin kilidini kırabilse bile, o cüzdanın arkasındaki ana kurtarma ifadesine (teknik adıyla sertleştirilmiş türetme basamağı kullanan BIP-32 üst anahtarına) ulaşamaz. **Sıfır bilgi ispatı** adı verilen kriptografik yöntemlerle gerçek sahip, kelimelerini kimseye göstermeden “bu coinlerin asıl sahibi benim” diyebilir. Ancak eski tek anahtarlı cüzdanlar, kayıp kurtarma ifadeleri, özel betikler ve bazı tarihsel saklama düzenleri bu kapsama girmeyebilir. Kurtarma yöntemlerinin arzın ne kadarını gerçekten kapsayacağı hâlâ araştırma konusu.
+Örneğin modern cüzdanların çoğu, 12 veya 24 kelimelik bir kurtarma ifadesinden (seed/tohum) hiyerarşik anahtarlar üretir. Anahtar yolunda sertleştirilmiş (hardened) türetme basamağı bulunan uygun cüzdanlarda saldırgan, zincirdeki açık anahtardan bir adresin özel anahtarını çıkarsa bile kurtarma ifadesine veya genişletilmiş üst özel anahtara (xpriv) ulaşamaz. Gerçek sahip, **sıfır bilgi ispatı** adı verilen yöntemlerle bu üst anahtarı açıklamadan adresin kendi cüzdanından türetildiğini kanıtlayabilir. Ancak eski tek anahtarlı cüzdanlar, kayıp kurtarma ifadeleri, özel betikler ve bazı tarihsel saklama düzenleri bu kapsama girmeyebilir. Kurtarma yöntemlerinin arzın ne kadarını gerçekten kapsayacağı hâlâ araştırma konusu.
 
 ## Ağ güncellemesi olmadan: QSB ve PQB
 
@@ -81,7 +81,7 @@ Avihu Levy’nin StarkWare’de geliştirdiği **Quantum-Safe Bitcoin (QSB)** ve
 - **QSB:** Tamamen hash temelli tek kullanımlık imzaya dayanıyor ve yaklaşık 9,9 kB büyüklüğünde oldukça büyük bir kilitleme betiği kullanıyor.
 - **PQB:** Betik boyutunu yaklaşık yarıya (4,7 kB düzeyine) indiriyor ve hash temelli kilidin yanında sahibin normal ECDSA imzasını da zorunlu kılan **hibrit** bir yapı kuruyor. Böylece hash sırları bir şekilde açığa çıksa bile klasik bir saldırganın geçerli ECDSA imzası üretmesi gerekir; kuantum saldırgan ECDSA özel anahtarını çıkarsa bile hash temelli harcama koşulunu ayrıca aşmak zorundadır.
 
-PQB Explorer’a göre bu işlemler Bitcoin’in **mutabakat (consensus) kuralları bakımından geçerli**, fakat Bitcoin Core’un varsayılan **standartlık ve aktarım (relay) politikasına** uygun değil. Yani normal düğümler, ağa aşırı veri yükü binmesini önlemek için bu işlemleri mempool’a kabul edip diğer düğümlere iletmiyor. İşlemin onaylanması için standart dışı işlemleri kabul eden bir madenciye doğrudan veya özel bir kanal üzerinden ulaştırılması gerekiyor; madenci bloğa dahil ettiğinde ise tüm ağ işlemi geçerli sayıyor.
+PQB Explorer’a göre bu işlemler Bitcoin’in **mutabakat (consensus) kuralları bakımından geçerli**, fakat Bitcoin Core’un varsayılan **standartlık ve aktarım (relay) politikasına** uygun değil. Varsayılan standartlık politikaları nedeniyle normal düğümler bu işlemleri mempool’a kabul edip diğer düğümlere iletmiyor. İşlemin onaylanması için standart dışı işlemleri kabul eden bir madenciye doğrudan veya özel bir kanal üzerinden ulaştırılması gerekiyor; madenci bloğa dahil ettiğinde ise tüm ağ işlemi geçerli sayıyor.
 
 Fireblocks’un aktardığına göre bir PQB harcamasındaki bulmacaları çözmek güçlü bir ekran kartıyla (RTX 4090) yaklaşık sekiz GPU-saat sürüyor ve işlem ücreti hariç yaklaşık 3 dolar (~153 TL) hesaplama maliyeti çıkarıyor. Ancak bunlar üreticinin teknik iddiaları; her cüzdan için hazır, bağımsızca denetlenmiş ve zahmetsiz bir kullanıcı deneyimi anlamına gelmiyor. Büyük işlem boyutları, madenciye özel gönderim ihtiyacı, tek kullanımlık sırlar ve işlem ücretini sonradan artırma (**RBF**) imkânının güvenle kullanılamaması ciddi operasyonel sınırlar getiriyor. Aynı kilide ikinci kez ödeme alıp harcamak da yeni sırlar açığa çıkardığı için hash temelli güvenliği zayıflatıyor.
 
