@@ -90,6 +90,12 @@ Bu uyarı ile kuantum tehdidinin matematiği birbirini geçersiz kılmaz. Bir g�
 
 Zucco’nun uyarısından hareketle şu ihtiyatlı sıra savunulabilir: Önce araştırma, gönüllü korunma ve bağımsız denetim; sonra standart göç araçları; zorlayıcı son tarihler ise ancak açık ve incelenebilir bir tehdit ile kapsamlı kurtarma yollarından sonra. Bu sıra, bugün hazırlık yapmanın gereksiz olduğu anlamına gelmiyor.
 
+## Ratcliff: Geleceğin saldırısını bugünkü Bitcoin’e karşı kurmak
+
+John W. Ratcliff, [aynı panik dalgasına verdiği cevapta](https://x.com/jratcliff/status/2128562898108829880) başka bir eksikliği işaret ediyor: Saldırı teknolojisinin gelişeceğini varsayarken savunma teknolojisini sabit bırakmak ciddi bir tehdit analizi değildir. Geleceğin yapay zekâ veya kuantum kapasitesini bugünkü Bitcoin’e saldırırken hayal etmek, açık kaynak geliştiricilerinin, kriptografların ve cüzdan ekiplerinin aynı sürede yeni savunmalar üretebileceğini dışarıda bırakır.
+
+Bu, tehdidi küçümsemek için değil, savunma kapasitesini de hesaba katmak için önemli bir düzeltme. Bitcoin yavaş ve ihtiyatlı değişen bir yazılım; fakat yavaş değişmesi değiştirilemez olduğu anlamına gelmiyor. Yeni çıktı türleri, kurtarma ispatları, daha iyi cüzdanlar ve yapay zekâ destekli kod denetimi aynı savunma cephesinin parçaları. Ratcliff’in perspektifi iki uca da karşı çıkıyor: “Hiçbir şey yapamayız, derhal her şeyi değiştirmeliyiz” aceleciliği ile “saldırı hiçbir zaman gelmez” rahatlığı arasında, incelenerek ve gerektiğinde harekete geçerek ilerleyen açık kaynak savunması var.
+
 ## Bugün ne yapmalı?
 
 Sıradan kullanıcıların panikle coinlerini bilmedikleri bir “kuantum kasasına” göndermesi gerekmiyor. QSB ve PQB’nin varlığı, bu araçların herkes için denetlenmiş ürünler hâline geldiği anlamına gelmiyor. Küçük denemeler ile büyük birikimleri yeni ve karmaşık bir harcama düzenine emanet etmek arasında büyük fark var.
@@ -116,6 +122,7 @@ Kuantum göçünün teknik kısmı yeni imzalar üretmekten ibaret değil. Asıl
 - [Jameson Lopp — Bitcoin’s Quantum Migration Debate](https://blog.lopp.net/bitcoin-quantum-migration-debate/)
 - [Lyn Alden — Dondurmama lehindeki savunu](https://x.com/LynAldenContact/status/2128654530292154746)
 - [Giacomo Zucco — Two Weeks to Flatten the Elliptic Curve](https://www.giacomozucco.com/two-weeks-to-flatten-the-elliptic-curve/)
+- [John W. Ratcliff — Saldırı ve savunma teknolojileri üzerine](https://x.com/jratcliff/status/2128562898108829880)
 - [PQB Explorer — How it works](https://pqbexplorer.com/how-it-works)
 
 *Kur notu: 4 Aralık 2026, 1 USD ≈ 50,97 TL.*
