@@ -45,6 +45,10 @@ Bitcoin kullanıcıları açısından iki saldırı türünü ayırmak gerekiyor
 | Daha önce harcama yapılıp tekrar kullanılan adres | `bc1q...`, `1...` | Evet (ilk harcamada açığa çıkmıştır) | Uzun süreli saldırı |
 | Taproot ve ilk dönem eski çıktılar (P2TR, P2PK) | `bc1p...` veya eski P2PK | Evet (baştan itibaren görünür) | Uzun süreli saldırı |
 
+![Adres türlerine göre harcama öncesinde açık anahtarın gizlenmesi ve scriptPubKey içeriği](/images/content/kuantum-adres-turleri.jpg)
+
+*Adres türlerine göre harcama öncesi açık anahtar görünürlüğü ve çıktıda (`scriptPubKey`) saklanan veri.*
+
 Bu ayrım, “Satoshi’nin eski coinleri” ile “açık anahtarı henüz açığa çıkmamış güncel bir cüzdan” arasındaki riskin neden aynı olmadığını gösterir. Ayrıca bir çıktının kuantuma tamamen dayanıklı sayılması için açık anahtarı bugün gizlemesinin tek başına yetmeyeceğini de ortaya koyar.
 
 ## Geliştiriciler ne yapıyor? Ortak açıklama, BIP-360 ve BIP-361
