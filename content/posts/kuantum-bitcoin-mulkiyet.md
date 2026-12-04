@@ -24,6 +24,8 @@ Tartışmanın Aralık 2026 başında yeniden gündemin merkezine oturmasının 
 
 Bu duyuruyu önceki rutin uyarılardan ayıran ayrıntı, öncü yapay zekâ şirketlerinin mevcut bazı kriptografik sistemlerin güvenliğini etkileyen yeni keşifleri ABD hükümetine bildirdiğinin açıklanmasıydı. Duyuru, günümüzde kullanılan şifrelemenin bugün kırıldığını söylemiyor; ancak bu keşifler ile kuantum bilgisayar endişelerinin birleşmesi, kurumların 2030’lu yıllara yaydığı geçiş takvimini öne çekti.
 
+Bu sürecin kamuya açık önemli parçalarından biri, Anthropic’in 30 Kasım’da yayımladığı dört kafes tabanlı kriptografi makalesiydi. Bunlar Bitcoin’in kullandığı secp256k1 imzalarını değil, post-kuantum standartlarında kullanılan bazı matematiksel problemleri konu alıyordu. Anthropic, sonuçların bugünkü sistemler için pratik bir güvenlik ihlali oluşturmadığını belirtti. Bağımsız Cryptography Incident Review Group (**CIRG**) da yeni yöntemin mevcut ML-KEM ve ML-DSA parametrelerine uygulandığında bilinen en iyi saldırılardan çok daha fazla hesaplama gerektirdiğini; mevcut NIST standartlarını kırmaktan uzak olduğunu açıkladı. Dolayısıyla Aralık uyarısı ne Bitcoin imzalarının ne de bugünkü post-kuantum standartlarının kırıldığı anlamına geliyor.
+
 Bu gelişme Bitcoin topluluğunda iki tepkiyi aynı anda doğurdu: Bir yandan geliştiriciler uzun süredir üzerinde çalışılan post-kuantum önerilerini hızlandırma kararı aldı; diğer yandan “panikle yanlış protokol kararları almayalım” uyarısı güçlendi.
 
 ## Tehdit: Açık anahtar görünür olduğunda
@@ -33,6 +35,8 @@ Bitcoin’de harcama yetkisi, **özel anahtar** ile üretilen dijital imzaya day
 Bugün kullanılan ECDSA ve Schnorr imzaları, açık anahtardan özel anahtarı bulmanın klasik bilgisayarlarla pratik olarak imkânsız olduğu varsayımına dayanır. Yeterince güçlü ve hata düzeltmeli bir kuantum bilgisayar, **Shor algoritması** ile bu varsayımı bozabilir. Böyle bir makinenin ne zaman yapılabileceği tartışmalı; bugün Bitcoin’in kullandığı secp256k1 eliptik eğrisini kırabilen bir kuantum bilgisayarın varlığı gösterilmiş değil.
 
 Karma (**hash**) fonksiyonları için durum farklıdır. **Grover algoritması**, rastgele aramayı klasik bilgisayara kıyasla ciddi biçimde hızlandırır; ancak bu, Shor’un eliptik eğri imzalarına getirdiği türden toptan bir kırılma değildir. Dolayısıyla “kuantum bilgisayarlar bütün şifrelemeyi yok eder” de, “hash’lere hiçbir şey yapamaz” da doğru bir özet değildir. Güvenlik; kullanılan fonksiyona, çıktı uzunluğuna ve saldırı modeline göre hesaplanır.
+
+Böyle bir saldırı için gereken kapasiteyi ölçmek, o kapasiteye ne zaman ulaşılacağını bilmek değildir. Google Quantum AI, Stanford ve Ethereum Foundation araştırmacılarının [Mart 2026 tarihli çalışması](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf), secp256k1 için iki devre tasarımı veriyor: En fazla 1.200 mantıksal kübit ve 90 milyon Toffoli kapısı ya da en fazla 1.450 mantıksal kübit ve 70 milyon kapı. Belirli hata oranı ve donanım varsayımları altında bunun yarım milyondan az fiziksel kübitle dakikalar içinde çalışabileceği tahmin ediliyor. [IonQ’nun Eylül 2026 tasarımı](https://www.ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures) ise farklı bir mimaride 19.397 fiziksel kübit ve deneme başına yaklaşık 25,7 gün öngörüyor; kanıtlanmış başarı alt sınırı yüzde 40,7. Bunlar gerçekleştirilmiş saldırılar değil, kaynak ve mühendislik hesapları. Hiçbirinde gerçek bir Bitcoin anahtarı kırılmadı; farklı mimarilerin sayıları doğrudan birbirine oranlanamaz ve bu çalışmaların hiçbiri “Bitcoin şu yıl kırılır” takvimi vermez.
 
 Bitcoin kullanıcıları açısından iki saldırı türünü ayırmak gerekiyor:
 
@@ -154,11 +158,37 @@ Bu karar tek bir aktöre ait değildir: Geliştiriciler kodu yazar, madenciler e
 
 Kuantum göçünün teknik kısmı yeni imzalar üretmekten ibaret değil. Asıl zorluk, eski imzanın artık sahibi saldırgandan ayırt edemediği noktada mülkiyeti nasıl koruyacağımız. Gönüllü göç yollarını ve kurtarma ispatlarını ne kadar genişletirsek, bu soruyu sert bir “dondurma ya da çalınma” kararına dönüşmeden cevaplama imkânımız o kadar artar.
 
+## Kısa cevaplar
+
+**Bitcoin’in imzaları bugün kırılmış durumda mı?**
+
+Bunu gösteren kamuya açık bir kanıt yok. Yayımlanan çalışmalar, gelecekteki bir saldırının kaynak ihtiyacını azaltan mühendislik ve matematik araştırmaları; mevcut bir Bitcoin anahtarının kırıldığını göstermiyor.
+
+**Anthropic’in çalışması Bitcoin’i mi hedefliyor?**
+
+Hayır. Dört makale kafes tabanlı kriptografiyle ilgili. Bitcoin bugün kafes tabanlı değil, secp256k1 üzerinde ECDSA ve Schnorr imzaları kullanıyor. Bulguların uzun vadeli araştırma önemi var; fakat mevcut NIST standartlarına veya Bitcoin’e pratik bir saldırı gerçekleştirilmiş değil.
+
+**Kuantum bilgisayarlar madenciliği de aynı şekilde kırar mı?**
+
+Ana risk imzalarda. Grover algoritması SHA-256 aramasını hızlandırabilir; fakat bu, Shor algoritmasının açık anahtardan özel anahtar çıkarmasıyla aynı türden bir kırılma değildir. Madenciliğin donanım yarışı ve zorluk ayarı ayrıca değerlendirilir.
+
+**“Bitcoin 2028’de kırılacak” iddiası araştırmalardan mı çıkıyor?**
+
+Kesin bir tarih yok. Donanım yol haritaları ve saldırı kaynak tahminleri, böyle bir makinenin ne zaman inşa edileceğine dair uzlaşılmış bir takvim oluşturmuyor. Kaynak tahmini ile saldırı gerçekleşmesini veya tarih öngörüsünü birbirine karıştırmamak gerekiyor.
+
+**Hareketsiz veya taşınmayan her coin kayıp mı sayılmalı?**
+
+Hayır. Hareketsizlik, anahtarın kaybolduğunu kanıtlamaz. Anahtarına erişebilen fakat taşınamayan ya da taşınmayan sahiplerin durumu, yeni imza seçmekle çözülemeyen ayrı bir mülkiyet ve yönetişim meselesidir.
+
 ---
 
 ### Kaynaklar ve ileri okuma
 
 - [NSA — Post-Kuantum Kriptografiye Acil Geçiş Duyurusu (2 Aralık 2026)](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+- [Anthropic — Kafes tabanlı kriptografi araştırmaları üzerine açıklama](https://x.com/AnthropicAI/status/2127538548119339339)
+- [CIRG — Anthropic’in bulgularına ilişkin ilk teknik değerlendirme](https://cirg.org/statements/1/)
+- [Google Quantum AI, Stanford ve Ethereum Foundation — Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf)
+- [IonQ — 256-bit eliptik eğri imzaları için uçtan uca kaynak tahmini](https://www.ionq.com/blog/the-first-full-stack-blueprint-for-breaking-256-bit-elliptic-curve-signatures)
 - [Bitcoin Geliştiricilerinin Post-Kuantum Ortak Açıklaması (3 Aralık 2026, Antoine Poinsot / @darosior)](https://x.com/darosior/status/2128599016791261399)
 - [BIP-360: Pay to Merkle Root](https://bips.dev/360/)
 - [BIP-361: Post Quantum Migration and Legacy Signature Sunset](https://bips.dev/361/)
