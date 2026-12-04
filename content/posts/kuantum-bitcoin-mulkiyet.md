@@ -169,4 +169,4 @@ Kuantum göçünün teknik kısmı yeni imzalar üretmekten ibaret değil. Asıl
 - [John W. Ratcliff — Saldırı ve savunma teknolojileri üzerine](https://x.com/jratcliff/status/2128562898108829880)
 - [PQB Explorer — How it works](https://pqbexplorer.com/how-it-works)
 
-*Kur notu: 4 Aralık 2026, 1 USD ≈ 50,97 TL. Kapak görseli: The Locksmith (1630’lar), kamu malı.*
+*Blok yüksekliği: 978741. Kapak görseli: The Locksmith (1630’lar), kamu malı.*
