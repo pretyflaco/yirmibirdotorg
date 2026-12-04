@@ -36,4 +36,5 @@ export const images = {
   "bitcoin-tam-da-olmasi-gereken-yerde": `/images/content/bitcoin-tam-da-olmasi-gereken-yerde.jpg`,
   "kutudaki-truva-ati": `/images/content/kutudaki-truva-ati.jpg`,
   "para-nedir": `/images/content/para-nedir.jpg`,
+  "kuantum-bitcoin-mulkiyet": `/images/content/kuantum-bitcoin-mulkiyet.jpg`,
 } as const;
