@@ -110,6 +110,14 @@ Burada dört ana seçenek var:
 
 QSB ve PQB bu listeye beşinci bir seçenek gibi görünse de aslında ilk dördünden önce devreye giren bir **gönüllü korunma aracı**. Kalan coinlere ne olacağını belirlemez.
 
+## Dondurma karşıtlığının anayasal itirazı
+
+Dondurma karşıtlığının en güçlü biçimi yalnızca “kriptografik açıdan önemli kuantum bilgisayarlar belki hiç var olmayacak” tahminine dayanmaz. Kuantum hırsızlığı geleceğe dair koşullu bir risk; dondurma veya yakma kararı ise kurtarma kapsamı dışında kalan sahiplere, tehdit gerçekleşsin ya da gerçekleşmesin, ağın kendi tercihiyle doğrudan bir kayıp yüklüyor. Böyle bir makinenin varlığı açıkça gösterilmeden eski çıktılar geçersiz kılınırsa Bitcoin’in harcama vaadini ihlal eden dış saldırgan değil, belirsiz bir tehdit altında geriye dönük kural değiştiren ağ katılımcıları olur.
+
+Buradaki emsal kaygısı yalnızca Satoshi’nin coinleriyle ilgili değildir. Yeterince güçlü bir aciliyet anlatısı bugün geçerli harcama koşullarını geçersiz kılabiliyorsa, gelecekte başka bir kriz veya toplumsal baskı da aynı yolu açabilir. Bu ihtimal, her kuantum uyarısının kasıtlı bir manipülasyon olduğunu kanıtlamaz; fakat zorlayıcı tedbir isteyen tarafa açık bir ispat yükümlülüğü getirir: Kamuya açık ve doğrulanabilir bir kapasite, gerçekçi bir göç süresi, mümkün olan en geniş kurtarma yolları ve kalan sahiplere yüklenecek kaybın açıkça kabul edilmesi.
+
+Bu itiraz, kuantum kapasitesi gerçekten ortaya çıktığında ne yapılacağını kendiliğinden çözmez. Eski imza gerçek sahibi saldırgandan ayıramıyorsa müdahale etmemek de mülkiyet kaybına yol açabilir. Asıl anlaşmazlık, tarafların kıdemi veya fiyat beklentisi değil, hangi başarısızlığın Bitcoin’in mülkiyet vaadini daha ağır ihlal ettiği ve zorlayıcı bir müdahale için hangi kanıt düzeyinin gerektiğidir.
+
 ## Lopp ve Alden: İki farklı mülkiyet anlayışı
 
 Güvenlik uzmanı ve BIP-361’in yazarlarından **Jameson Lopp**, [“Against Allowing Quantum Recovery of Bitcoin”](https://blog.lopp.net/against-quantum-recovery-of-bitcoin/) yazısında imzanın amacına odaklanıyor. İmza, yalnızca matematiksel olarak doğrulanan bir veri değil, coinin gerçek sahibinin harcama yetkisini kanıtlama aracıdır. Kuantum saldırganı da gerçek sahip gibi geçerli imzalar üretebildiğinde eski kuralı sürdürmek, mülkiyet düzenini korumak yerine bozulmuş bir doğrulama yöntemini sürdürmek olur. Lopp ayrıca kesin bir son tarihin cüzdanları, borsaları ve saklama kuruluşlarını harekete geçireceğini savunuyor.
